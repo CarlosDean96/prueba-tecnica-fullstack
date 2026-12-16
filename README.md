@@ -54,13 +54,14 @@ Estas reglas no cubren todo lo que vas a encontrar en los datos. Cuando algo no 
 
 ## Qué entregas
 
-Responde a ese mismo correo con el enlace a tu repositorio o con un archivo comprimido. No lo entregues como un fork público de este repositorio. Debe traer:
+Haz un fork de este repositorio, desarrolla ahí tu solución y déjalo público. Cuando termines, responde a ese mismo correo con el enlace a tu fork. Debe traer:
 
 1. **El código** y las instrucciones para ponerlo a andar desde cero. Lo vamos a correr en un equipo limpio: si no arranca siguiendo tus instrucciones, no podemos evaluarlo.
 2. **`DECISIONES.md`**, de máximo dos páginas:
    - Qué decidiste donde el enunciado no definía qué hacer, y por qué.
    - Qué dejaste por fuera y qué harías antes de poner esto en producción.
    - Cómo comprobaste que los resultados son correctos.
+3. **`REVISION.md`**, la parte adicional: una revisión escrita de un cambio de código. Las instrucciones están en [`revision/README.md`](revision/README.md).
 
 ## La sustentación
 
