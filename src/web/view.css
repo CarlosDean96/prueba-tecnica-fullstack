@@ -1,0 +1,141 @@
+:root {
+    --tinta: #17212b;
+    --suave: #5b6875;
+    --linea: #dde3e8;
+}
+
+body {
+    font: 15px/1.45 system-ui, sans-serif;
+    color: var(--tinta);
+    background: #f6f8f9;
+    margin: 0;
+}
+
+main {
+    max-width: 920px;
+    margin: auto;
+    padding: 24px 16px 64px;
+}
+
+h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 36px 0 10px;
+}
+
+small,
+.nota {
+    color: var(--suave);
+}
+
+form {
+    margin: 12px 0;
+}
+
+input,
+button {
+    font: inherit;
+    padding: 5px 9px;
+}
+
+nav a {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 0 6px 6px 0;
+    border: 1px solid var(--linea);
+    border-radius: 20px;
+    color: inherit;
+    text-decoration: none;
+    background: #fff;
+}
+
+nav a[aria-current] {
+    background: var(--tinta);
+    color: #fff;
+    border-color: var(--tinta);
+}
+
+.caja {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 9px 12px;
+    text-align: left;
+    border-top: 1px solid var(--linea);
+    vertical-align: top;
+}
+
+th {
+    border-top: 0;
+    font-size: 13px;
+    color: var(--suave);
+}
+
+.n {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.estado {
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.al_dia {
+    background: #dff3e4;
+    color: #17602f;
+}
+
+.en_mora {
+    background: #fde3e1;
+    color: #9d1c14;
+}
+
+.cancelado {
+    background: #e8ebee;
+    color: #47525d;
+}
+
+.motivo td {
+    background: #fdf7f6;
+    border-top: 0;
+    padding-top: 2px;
+}
+
+.periodo {
+    margin: 6px 0;
+}
+
+ul {
+    margin: 2px 0;
+    padding-left: 20px;
+}
+
+.p1 {
+    border-left: 4px solid #c0392b;
+}
+
+.p2 {
+    border-left: 4px solid #d99a1e;
+}
+
+.p3 {
+    border-left: 4px solid #9aa6b2;
+}

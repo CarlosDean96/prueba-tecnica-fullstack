@@ -1,2 +1,8 @@
 # Material que no hace parte del repositorio
 interno/
+
+# Dependencias
+node_modules/
+
+# Archivos de configuración
+.env

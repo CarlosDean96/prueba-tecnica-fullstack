@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: amparo
+      POSTGRES_PASSWORD: amparo
+      POSTGRES_DB: amparo
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "amparo"]
+      interval: 1s
+      retries: 30

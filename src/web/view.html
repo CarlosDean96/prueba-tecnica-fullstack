@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Amparo · Cartera</title>
+    <style>
+        {{ESTILOS}}
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Cartera Amparo</h1>
+        <div class="nota">Estado al cierre del {{CORTE}} (hora de Bogotá)</div>
+
+        <form>
+            <label>Fecha de corte
+          <input type="date" name="corte" value="{{CORTE_ATTR}}" required
+        /></label>
+            <input type="hidden" name="estado" value="{{FILTRO_ATTR}}" />
+            <button>Consultar</button>
+        </form>
+
+        <h2>Clientes</h2>
+        <nav>{{NAVEGACION}}</nav>
+        <div class="caja">
+            <table>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Plan</th>
+                    <th>Estado</th>
+                    <th class="n">Debe</th>
+                </tr>
+                {{FILAS_CLIENTES}}
+            </table>
+        </div>
+
+        <h2>Recaudo neto por periodo</h2>
+        <div class="caja">
+            <table>
+                <tr>
+                    <th>Periodo</th>
+                    <th class="n">Cobrado</th>
+                    <th class="n">Devuelto</th>
+                    <th class="n">Neto</th>
+                    <th class="n">Sin identificar</th>
+                </tr>
+                {{FILAS_RECAUDO}}
+            </table>
+        </div>
+        <p class="nota">
+            “Sin identificar” es dinero recibido de suscripciones que no están en la lista de clientes; no está incluido en el neto. Las devoluciones sin pago conocido aparecen abajo y no se restan.
+        </p>
+
+        <h2>Casos para revisar ({{TOTAL_CASOS}})</h2>
+        <div class="caja">
+            <table>
+                <tr>
+                    <th>Caso</th>
+                    <th>Quién</th>
+                    <th>Qué pasó</th>
+                </tr>
+                {{FILAS_CASOS}}
+            </table>
+        </div>
+    </main>
+</body>
+
+</html>
