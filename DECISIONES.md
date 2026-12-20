@@ -16,23 +16,23 @@ La versión 2024-06 no trae billing_period; la documentación dice que es el mes
 
 4. Devoluciones (Fabio, Elena)
 
-Solo dejan de cubrir cuando suman el total del pago. Fabio: devolvieron $20.000 de $79.900, sigue cubierto(pay_623e8742487de8). Elena: devolución completa, septiembre queda sin cubrir(sub_2c7692bdd860a1)(pay_6b917f73ff03ca). Además, la devolución se resta del periodo del pago, no del mes en que se devolvió. Razón: la regla dice "devuelto completo".
+Solo dejan de cubrir cuando suman el total del pago. Fabio: devolvieron $20.000 de $79.900, sigue cubierto(sub_2cca888d9f65d2)(pay_623e8742487de8). Elena: devolución completa, septiembre queda sin cubrir(sub_2c7692bdd860a1)(pay_6b917f73ff03ca). Además, la devolución se resta del periodo del pago, no del mes en que se devolvió. Razón: la regla dice "devuelto completo".
 
 5. Valor, cobros de más y pagos incompletos (Nicolás, Jorge, Irene)
 
 Nicolás pagó $19.900 de un plan de $29.900: cubre el periodo(sub_24dcee2d870b00)(pay_376772c3a8f874).
 Jorge tiene dos pagos en noviembre(sub_879e4a179c9ac5); Irene, un cobro después de cancelar(sub_11cc10907e53e1).
 
-En los tres el dinero cuenta en el recaudo y el caso va a revisión. Razón: la regla dice "un pago aprobado", sin mirar el valor, y devolver dinero lo decide cartera. Es lo más discutible; confírmalo con el negocio.
+En los tres el dinero cuenta en el recaudo y el caso va a revisión. Razón: la regla dice "un pago aprobado", sin mirar el valor, y devolver dinero lo decide cartera. Es lo más discutible.
 
 6. Cancelación
 
-Aplica desde effective_at; si llegan varias, la más temprana. Desde ahí no se exigen periodos, pero la deuda anterior se sigue mostrando. Ejemplo: Irene cancela con efecto el 1-oct y queda "Cancelado". Razón: Cancelado es un estado propio.
+Aplica desde effective_at; si llegan varias, la más temprana. Desde ahí no se exigen periodos, pero la deuda anterior se sigue mostrando. Ejemplo: Irene cancela con efecto el 1-oct y queda "Cancelado"(sub_11cc10907e53e1). Razón: Cancelado es un estado propio.
 
 7. Sin cobros o en disputa (Luis, Marta)
 
 Luis nunca tuvo un evento: por las reglas está en mora(sub_7f8ec2d6b3d5cd), pero con aviso, porque podría ser un cobro mal configurado.
-Marta: llegó payment.disputed(pay_6b7f9f742bcdd2), un tipo no documentado. Se responde 200, sigue pagado y va a revisión, porque no sabemos cómo termina una disputa.
+Marta: llegó payment.disputed(sub_d2a50d0a0936e1)(pay_6b7f9f742bcdd2), un tipo no documentado. Se responde 200, sigue pagado y va a revisión, porque no se sabe cómo termina una disputa.
 
 8. Repetidos y contradicciones
 
@@ -44,7 +44,7 @@ Razón: no duplicar dinero ni perder uno aprobado por el orden de llegada.
 
 9. Lo que no puedo asociar
 
-Una devolución de un pago que nunca llegó (pay_51cf95309879e5), o un pago de una suscripción desconocida(pay_ef5ef238aca55a): se guarda, va a revisión y queda fuera del neto. No uso el documento para asignarlo (Karen lo escribió distinto en dos pagos, pero se cruza por subscription_id)(sub_4145de322372ea). Razón: asignar plata por aproximación es peor que dejarla pendiente.
+Una devolución de un pago que nunca llegó (pay_51cf95309879e5), o un pago de una suscripción desconocida(sub_7992833c8baa1f)(pay_ef5ef238aca55a): se guarda, va a revisión y queda fuera del neto. No uso el documento para asignarlo (Karen lo escribió distinto en dos pagos, pero se cruza por subscription_id)(sub_4145de322372ea). Razón: asignar plata por aproximación es peor que dejarla pendiente.
 
 10. Lo que no puedo interpretar
 
